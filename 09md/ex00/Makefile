@@ -1,11 +1,13 @@
-NAME        = ex00
+NAME        = btc
 CXX         = c++
-CXXFLAGS    = -Wall -Wextra -Werror -std=c++98 -Wpedantic
+#CXXFLAGS    = -Wall -Wextra -Werror -std=c++98 -Wpedantic
+CXXFLAGS    = -std=c++98 -Wpedantic
 DFLAGS      = -MMD -MP
 RM          = rm -f
 
-SRC         = main.cpp
-
+SRC         =	main.cpp \
+				BitcoinExchange.cpp
+			
 OBJ_DIR     = obj
 
 OBJ         = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
