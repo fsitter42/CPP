@@ -52,6 +52,7 @@ bool BitcoinExchange::test2(std::string& line)
     date = year * 10000 + month * 100 + day;
     //hier habe ich date und satoshi da gehoert nichts in die db sondern in die db gehoert aus dem csv und dann gesucht
     //db_[date] = satoshi; statt dem hier suchen durch das im init bespielte map iterieren und dann satoshi * price in dollar
+    // HERE I AM .... aber bevor ich rechnen kann muss ich init schreiben und dann hier errechnen und in cout einfuegen
     std::cout << std::setprecision(8) << line.substr(0, 10) << " => " << static_cast<double>(satoshi) / 100000000  << std::endl ;
     return (true);
 }
