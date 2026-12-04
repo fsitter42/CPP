@@ -1,0 +1,10 @@
+doit und init werden private und returnen ints um in run gemessen zu werden
+
+
+eine public function .... run ... die init und doit aufruft
+
+
+struktur ist noch nicht klar welche f() methoden oder nur satic hilfsfunktionen werden
+
+
+aber ca... run ruft init auf init liesst csv und befuellt die db... doit oeffnet und parst input.txt und multipliziert und gibt werte aus

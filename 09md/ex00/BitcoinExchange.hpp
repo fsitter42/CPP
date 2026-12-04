@@ -19,9 +19,10 @@ class BitcoinExchange
         // Attributes
         static std::map<int, long> db_;
         // Private Methods
-        static bool test(std::string&);
-        static bool test2(std::string&);
+        //static bool test(std::string&); TODO loeschen
+        static bool test2(std::string&); //TODO umbenennen
         static bool satoshiNakamoto(char *, std::string&);
+        static bool isValidFloat(const char*);
          
 };
 

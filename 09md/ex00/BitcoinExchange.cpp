@@ -3,36 +3,9 @@
 #include <fstream>
 #include <sstream>
 #include <cstdlib>
-
-#include "BitcoinExchange.hpp"
+#include <iomanip>
 
 std::map<int, long> BitcoinExchange::db_;
-
-bool BitcoinExchange::satoshiNakamoto(char *dest, std::string& src)
-{
-    int i = 0;
-    int j = 1;
-    int pos = src.find('.');
-    if (pos == -1)
-    {
-        while (src[i])
-            i++;
-        if (i > 4)
-            return (false);
-        std::cout << i << "\n";
-        while (i - j >= 0)
-        {
-            dest[4 - j] = src[i - j];
-            j++;
-        }
-
-        //if (src[0] != '0' || src[0] != '1')
-    }
-    std::cout << src << "\t";
-    std::cout << dest << "\t";
-    std::cout << pos << " NPOS\n";
-    return (true);
-}
 
 bool BitcoinExchange::test2(std::string& line)
 {
@@ -42,6 +15,8 @@ bool BitcoinExchange::test2(std::string& line)
     int month;
     int day;
     int max;
+    long    satoshi;
+    int     date;
     
     std::string value = line.substr(13);
     year = std::atoi(line.substr(0, 4).c_str());
@@ -49,7 +24,10 @@ bool BitcoinExchange::test2(std::string& line)
     day = std::atoi(line.substr(8, 2).c_str());
     
     if (month < 1 || month > 12 || day < 1)
+    {
+        std::cerr << "ERROR: bad input => " << line << "\n";
         return (false);
+    }
     max = dayInMonth[month - 1];
     if (month == 2)
     {
@@ -57,15 +35,28 @@ bool BitcoinExchange::test2(std::string& line)
             max = 29;
     }
     if (day > max)
+    {
+        std::cerr << "ERROR: bad input => " << line << "\n";
         return (false);
+    }
     //std::cout << year << " " << month << " " << day << " " << value << "\n";
     //std::cout << satoshiValue << "\n";
-    satoshiNakamoto(&satoshiValue[0], value);
-    db_[year * 10000 + month * 100 + day] = std::atol(satoshiValue);
+    if (!satoshiNakamoto(&satoshiValue[0], value))
+        return (false);
+    satoshi = std::atol(satoshiValue);
+    if (satoshi > 100000000000)
+    {
+        std::cerr << "ERROR: too large a number.\n";
+        return (false);
+    }
+    date = year * 10000 + month * 100 + day;
+    //hier habe ich date und satoshi da gehoert nichts in die db sondern in die db gehoert aus dem csv und dann gesucht
+    //db_[date] = satoshi; statt dem hier suchen durch das im init bespielte map iterieren und dann satoshi * price in dollar
+    std::cout << std::setprecision(8) << line.substr(0, 10) << " => " << static_cast<double>(satoshi) / 100000000  << std::endl ;
     return (true);
 }
 
-bool BitcoinExchange::test(std::string& line)
+static bool test(std::string& line)
 {
     if (line.size() < 14)
         return (false);
@@ -108,24 +99,30 @@ void BitcoinExchange::doit(const char *file)
     
     if (!file)
     {
-        std::cerr << "ERROR: infile\n";
+        std::cerr << "ERROR: could not open file.\n";
         return ;
     }
     inf.open(file);
     if (!inf)
     {
-        std::cerr << "ERROR: infile\n";
+        std::cerr << "ERROR: could not open file.\n";
         return ;
     }
     std::getline(inf, line);
     while (std::getline(inf, line))
     {
         //std::cout << line << "\n";
-        if (!BitcoinExchange::test(line))
+        if (!test(line))
+        {
+            std::cerr << "ERROR: bad input => " << line << "\n";
+            //hier koennte man untescheiden bei negativen zahlen TODO
             continue ;
+        }
         if (!BitcoinExchange::test2(line))
+        {
+            //std::cerr << "ERROR: bad input => " << line << "\n"; baruche ned hier meldet alles selbst
             continue ;
-        
+        }
     }
     return ;
 }

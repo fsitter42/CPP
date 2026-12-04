@@ -6,7 +6,9 @@ DFLAGS      = -MMD -MP
 RM          = rm -f
 
 SRC         =	main.cpp \
-				BitcoinExchange.cpp
+				BitcoinExchange.cpp \
+				BitcoinExchangeIsValidFloat.cpp \
+				BitcoinExchangeSatoshiNakamoto.cpp
 			
 OBJ_DIR     = obj
 
