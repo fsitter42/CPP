@@ -38,7 +38,7 @@ void BitcoinExchange::run(const char *file)
         std::cout << "ERROR: could not open file.\n";
         return ;
     }
-    inf.open("data.csv");
+    inf.open("date.csv");
     if (!inf)
     {
         std::cout << "ERROR: could not open database.\n";
@@ -49,6 +49,9 @@ void BitcoinExchange::run(const char *file)
     {
         convertCsv(line);
     }
-    doit(file); 
+    if (db_.size() >= 1)
+        doit(file);
+    else
+        std::cout << "ERROR: No price data.\n";
     return ;
 }
