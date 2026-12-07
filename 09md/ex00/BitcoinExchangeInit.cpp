@@ -35,13 +35,13 @@ void BitcoinExchange::run(const char *file)
     
     if (!file)
     {
-        std::cerr << "ERROR: could not open file.\n";
+        std::cout << "ERROR: could not open file.\n";
         return ;
     }
     inf.open("data.csv");
     if (!inf)
     {
-        std::cerr << "ERROR: could not open database.\n";
+        std::cout << "ERROR: could not open database.\n";
         return ;
     }
     std::getline(inf, line);
@@ -52,9 +52,3 @@ void BitcoinExchange::run(const char *file)
     doit(file); 
     return ;
 }
-
-
-
-//print
-//for (std::map<int, float>::iterator it = db_.begin(); it != db_.end(); ++it)
-    //std::cout << it->first << " " << it->second << std::endl;
