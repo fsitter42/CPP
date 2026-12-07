@@ -8,6 +8,7 @@ class BitcoinExchange
 {
     public:
         // Public Methods
+        static void run(const char *file);
         static void init(void);
         static void doit(const char *file);
     private:
@@ -17,12 +18,13 @@ class BitcoinExchange
         BitcoinExchange& operator=(const BitcoinExchange& other);
         ~BitcoinExchange(void);
         // Attributes
-        static std::map<int, long> db_;
+        static std::map<int, float> db_;
         // Private Methods
         //static bool test(std::string&); TODO loeschen
         static bool test2(std::string&); //TODO umbenennen
         static bool satoshiNakamoto(char *, std::string&);
         static bool isValidFloat(const char*);
+        static bool convertCsv(std::string&);
          
 };
 

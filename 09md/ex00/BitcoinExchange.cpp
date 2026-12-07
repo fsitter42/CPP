@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <iomanip>
 
-std::map<int, long> BitcoinExchange::db_;
+//std::map<int, long> BitcoinExchange::db_;
 
 bool BitcoinExchange::test2(std::string& line)
 {
@@ -53,7 +53,31 @@ bool BitcoinExchange::test2(std::string& line)
     //hier habe ich date und satoshi da gehoert nichts in die db sondern in die db gehoert aus dem csv und dann gesucht
     //db_[date] = satoshi; statt dem hier suchen durch das im init bespielte map iterieren und dann satoshi * price in dollar
     // HERE I AM .... aber bevor ich rechnen kann muss ich init schreiben und dann hier errechnen und in cout einfuegen
-    std::cout << std::setprecision(8) << line.substr(0, 10) << " => " << static_cast<double>(satoshi) / 100000000  << std::endl ;
+    
+
+    std::map<int, float>::iterator it = db_.lower_bound(date);
+    //std::map<int, float>::iterator it2 = db_.upper_bound(date);
+    //std::cout << db_.begin()->first << "\t";
+    if (it != db_.begin() || it == db_.begin() && it->first == date)
+    {
+        if (it->first > date)
+            it--;
+        //std::cout << it->first << " " << it->second << std::endl;
+        std::cout << line.substr(0, 10) << " => " << static_cast<double>(satoshi) / 100000000 << " = " << static_cast<double>(satoshi) / 100000000 * it->second << std::endl;
+
+    }
+    //else if (it == db_.begin() && it->first == date)
+    //{
+    //    std::cout << line.substr(0, 10) << " => " << static_cast<double>(satoshi) / 100000000 << " = " << static_cast<double>(satoshi) / 100000000 * it->second << std::endl;
+    //}
+    else
+        std::cerr << "ERROR: No price data.\n";
+    //if (it2 != db_.begin())
+        //{
+        //it2--;
+        //std::cout << it2->first << " " << it2->second << std::endl;
+        //}
+    //std::cout << std::setprecision(8) << line.substr(0, 10) << " => " << static_cast<double>(satoshi) / 100000000 << " = " << static_cast<double>(satoshi) / 100000000 * it->second << std::endl;
     return (true);
 }
 
@@ -97,12 +121,6 @@ void BitcoinExchange::doit(const char *file)
     std::ifstream   inf;
     std::string     line;
 
-    
-    if (!file)
-    {
-        std::cerr << "ERROR: could not open file.\n";
-        return ;
-    }
     inf.open(file);
     if (!inf)
     {

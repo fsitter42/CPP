@@ -8,7 +8,8 @@ int main(int ac, char *av[])
         std::cout << "ERROR: ./btc *filename*\n";
         return (1);
     }
-    BitcoinExchange::doit(av[1]);
+    BitcoinExchange::run(av[1]);
+    //BitcoinExchange::doit(av[1]);
 	return (42);
 }
 

@@ -7,6 +7,7 @@ RM          = rm -f
 
 SRC         =	main.cpp \
 				BitcoinExchange.cpp \
+				BitcoinExchangeInit.cpp \
 				BitcoinExchangeIsValidFloat.cpp \
 				BitcoinExchangeSatoshiNakamoto.cpp
 			
