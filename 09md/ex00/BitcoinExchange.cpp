@@ -104,6 +104,11 @@ void BitcoinExchange::doit(const char *file)
         return ;
     }
     std::getline(inf, line);
+    if (line != "date | value")
+    {
+        std::cout << "ERROR: First line needs to be date | value.\n";
+        return ;
+    }
     while (std::getline(inf, line))
     {
         if (!test(line))

@@ -1,10 +1,6 @@
 #include "BitcoinExchange.hpp"
 #include <iostream>
 
-//TODO leading 000 reinrechnen un type von pos
-// 
-// std::string::size_type pos = value.find("-");
-
 bool BitcoinExchange::satoshiNakamoto(char *dest, std::string& ori)
 {
     int i = 0;
