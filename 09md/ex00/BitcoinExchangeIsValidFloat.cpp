@@ -3,8 +3,6 @@
 #include <cstdlib>
 #include <cerrno>
 #include <cmath>
-#include <cctype>
-#include <iostream>
 
 static int sig_digits(const char* s)
 {

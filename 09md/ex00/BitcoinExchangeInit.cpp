@@ -1,14 +1,11 @@
 #include "BitcoinExchange.hpp"
 #include <iostream>
 #include <fstream>
-#include <sstream>
 #include <cstdlib>
-#include <iomanip>
-#include <map>
 
 std::map<int, float> BitcoinExchange::db_;
 
-bool BitcoinExchange::convertCsv(std::string& line)
+void BitcoinExchange::convertCsv(std::string& line)
 {
     int year;
     int month;
@@ -24,10 +21,10 @@ bool BitcoinExchange::convertCsv(std::string& line)
     date = year * 10000 + month * 100 + day;
     fvalue = std::strtof(value.c_str(), NULL);
     db_[date] = fvalue;
-    return (true);
+    return ;
 }
 
-void BitcoinExchange::run(const char *file)
+int BitcoinExchange::run(const char *file)
 {
     std::ifstream   inf;
     std::string     line;
@@ -36,13 +33,13 @@ void BitcoinExchange::run(const char *file)
     if (!file)
     {
         std::cout << "ERROR: could not open file.\n";
-        return ;
+        return (1);
     }
     inf.open("date.csv");
     if (!inf)
     {
         std::cout << "ERROR: could not open database.\n";
-        return ;
+        return (1);
     }
     std::getline(inf, line);
     while (std::getline(inf, line))
@@ -52,6 +49,9 @@ void BitcoinExchange::run(const char *file)
     if (db_.size() >= 1)
         doit(file);
     else
+    {
         std::cout << "ERROR: No price data.\n";
-    return ;
+        return (1);
+    }
+    return (0);
 }

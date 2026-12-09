@@ -1,11 +1,9 @@
 #include "BitcoinExchange.hpp"
 #include <iostream>
 #include <fstream>
-#include <sstream>
 #include <cstdlib>
-#include <iomanip>
 
-bool BitcoinExchange::test2(std::string& line)
+bool BitcoinExchange::parseDateAndConvert(std::string& line)
 {
     int dayInMonth[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     char satoshiValue[13] = {48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 0};
@@ -57,7 +55,7 @@ bool BitcoinExchange::test2(std::string& line)
     return (true);
 }
 
-static bool test(std::string& line)
+static bool pasrseString(std::string& line)
 {
     if (line.size() < 14)
         return (false);
@@ -111,7 +109,7 @@ void BitcoinExchange::doit(const char *file)
     }
     while (std::getline(inf, line))
     {
-        if (!test(line))
+        if (!pasrseString(line))
         {
             std::string::size_type len = line.size();
             if (len >= 13)
@@ -124,7 +122,7 @@ void BitcoinExchange::doit(const char *file)
                 std::cout << "ERROR: not a positive number.\n";
             continue ;
         }
-        if (!BitcoinExchange::test2(line))
+        if (!BitcoinExchange::parseDateAndConvert(line))
         {
             continue ;
         }
