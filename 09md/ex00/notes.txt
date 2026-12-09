@@ -1,6 +1,0 @@
-includes loeschen
-aufraeumen
-
-header checken was public was nicht
-return values checken
-is digit mit cast

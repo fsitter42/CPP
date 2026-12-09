@@ -59,25 +59,25 @@ static bool pasrseString(std::string& line)
 {
     if (line.size() < 14)
         return (false);
-    if (!std::isdigit(line[0]))
+    if (!std::isdigit(static_cast<unsigned char>(line[0])))
         return (false);
-    if (!std::isdigit(line[1]))
+    if (!std::isdigit(static_cast<unsigned char>(line[1])))
         return (false);
-    if (!std::isdigit(line[2]))
+    if (!std::isdigit(static_cast<unsigned char>(line[2])))
         return (false);
-    if (!std::isdigit(line[3]))
+    if (!std::isdigit(static_cast<unsigned char>(line[3])))
         return (false);
     if (line[4] != '-')
         return (false);
-    if (!std::isdigit(line[5]))
+    if (!std::isdigit(static_cast<unsigned char>(line[5])))
         return (false);
-    if (!std::isdigit(line[6]))
+    if (!std::isdigit(static_cast<unsigned char>(line[6])))
         return (false);
     if (line[7] != '-')
         return (false);
-    if (!std::isdigit(line[8]))
+    if (!std::isdigit(static_cast<unsigned char>(line[8])))
         return (false);
-    if (!std::isdigit(line[9]))
+    if (!std::isdigit(static_cast<unsigned char>(line[9])))
         return (false);
     if (line[10] != ' ')
         return (false);
@@ -85,7 +85,7 @@ static bool pasrseString(std::string& line)
         return (false);
     if (line[12] != ' ')
         return (false);
-    if (!std::isdigit(line[13]))
+    if (!std::isdigit(static_cast<unsigned char>(line[13])))
         return (false);
     return (true);
 }
