@@ -5,7 +5,9 @@ CXXFLAGS    = -std=c++98 -Wpedantic -g -O0
 DFLAGS      = -MMD -MP
 RM          = rm -f
 
-SRC         = main.cpp
+SRC         =	main.cpp \
+				PmergeMe.cpp \
+				PmergeMeRun.cpp
 
 OBJ_DIR     = obj
 
