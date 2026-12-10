@@ -107,3 +107,12 @@ void PmergeMe::print(int size, char **av, double tVec, double tDeq) const
     std::cout << "\nTime to process a range of " << size << " elements with std::deque : " << tDeq << " us";
     std::cout << std::endl;
 }
+
+
+/* TODO loeschen
+    std::ios_base::fmtflags oldFlags = std::cout.flags();
+    std::streamsize         oldPrec  = std::cout.precision();
+    // ... Ausgabe mit fixed/setprecision ...
+    std::cout.flags(oldFlags);
+    std::cout.precision(oldPrec);
+ */
