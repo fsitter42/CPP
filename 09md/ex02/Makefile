@@ -1,6 +1,7 @@
-NAME        = ex02
+NAME        = PmergeMe
 CXX         = c++
-CXXFLAGS    = -Wall -Wextra -Werror -std=c++98 -Wpedantic
+#CXXFLAGS    = -Wall -Wextra -Werror -std=c++98 -Wpedantic
+CXXFLAGS    = -std=c++98 -Wpedantic -g -O0
 DFLAGS      = -MMD -MP
 RM          = rm -f
 
