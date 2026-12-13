@@ -3,7 +3,7 @@
 #include <fstream>
 #include <cstdlib>
 
-std::map<int, float> BitcoinExchange::db_;
+std::map<int, double> BitcoinExchange::db_;
 
 void BitcoinExchange::convertCsv(std::string& line)
 {
@@ -11,7 +11,7 @@ void BitcoinExchange::convertCsv(std::string& line)
     int month;
     int day;
     int date;
-    float fvalue;
+    double fvalue;
     std::string value;
 
     value = line.substr(11);
@@ -19,7 +19,7 @@ void BitcoinExchange::convertCsv(std::string& line)
     month = std::atoi(line.substr(5, 2).c_str());
     day = std::atoi(line.substr(8, 2).c_str());
     date = year * 10000 + month * 100 + day;
-    fvalue = std::strtof(value.c_str(), NULL);
+    fvalue = std::strtod(value.c_str(), NULL);
     db_[date] = fvalue;
     return ;
 }
@@ -32,13 +32,13 @@ int BitcoinExchange::run(const char *file)
     
     if (!file)
     {
-        std::cout << "ERROR: could not open file.\n";
+        std::cout << "Error: could not open file.\n";
         return (1);
     }
     inf.open("data.csv");
     if (!inf)
     {
-        std::cout << "ERROR: could not open database.\n";
+        std::cout << "Error: could not open database.\n";
         return (1);
     }
     std::getline(inf, line);
@@ -46,11 +46,12 @@ int BitcoinExchange::run(const char *file)
     {
         convertCsv(line);
     }
+    inf.close();
     if (db_.size() >= 1)
         doit(file);
     else
     {
-        std::cout << "ERROR: No price data.\n";
+        std::cout << "Error: No price data.\n";
         return (1);
     }
     return (0);

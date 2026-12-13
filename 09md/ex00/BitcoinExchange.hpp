@@ -16,7 +16,7 @@ class BitcoinExchange
         BitcoinExchange& operator=(const BitcoinExchange& other);
         ~BitcoinExchange(void);
         // Attributes
-        static std::map<int, float> db_;
+        static std::map<int, double> db_;
         // Private Methods
         static bool parseDateAndConvert(std::string&); //TODO umbenennen
         static bool satoshiNakamoto(char *, std::string&);

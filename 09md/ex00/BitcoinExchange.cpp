@@ -20,7 +20,7 @@ bool BitcoinExchange::parseDateAndConvert(std::string& line)
     day = std::atoi(line.substr(8, 2).c_str());
     if (month < 1 || month > 12 || day < 1)
     {
-        std::cout << "ERROR: bad input => " << line << "\n";
+        std::cout << "Error: bad input => " << line << "\n";
         return (false);
     }
     max = dayInMonth[month - 1];
@@ -31,7 +31,7 @@ bool BitcoinExchange::parseDateAndConvert(std::string& line)
     }
     if (day > max)
     {
-        std::cout << "ERROR: bad input => " << line << "\n";
+        std::cout << "Error: bad input => " << line << "\n";
         return (false);
     }
     if (!satoshiNakamoto(&satoshiValue[0], value))
@@ -39,11 +39,11 @@ bool BitcoinExchange::parseDateAndConvert(std::string& line)
     satoshi = std::atol(satoshiValue);
     if (satoshi > 100000000000)
     {
-        std::cout << "ERROR: too large a number.\n";
+        std::cout << "Error: too large a number.\n";
         return (false);
     }
     date = year * 10000 + month * 100 + day;
-    std::map<int, float>::iterator it = db_.lower_bound(date);
+    std::map<int, double>::iterator it = db_.lower_bound(date);
     if (it != db_.begin() || (it == db_.begin() && it->first == date))
     {
         if (it == db_.end() ||it->first > date)
@@ -51,7 +51,7 @@ bool BitcoinExchange::parseDateAndConvert(std::string& line)
         std::cout << line.substr(0, 10) << " => " << static_cast<double>(satoshi) / 100000000 << " = " << static_cast<double>(satoshi) / 100000000 * it->second << std::endl;
     }
     else
-        std::cout << "ERROR: No price data.\n";
+        std::cout << "Error: No price data.\n";
     return (true);
 }
 
@@ -98,13 +98,13 @@ void BitcoinExchange::doit(const char *file)
     inf.open(file);
     if (!inf)
     {
-        std::cout << "ERROR: could not open file.\n";
+        std::cout << "Error: could not open file.\n";
         return ;
     }
     std::getline(inf, line);
     if (line != "date | value")
     {
-        std::cout << "ERROR: First line needs to be date | value.\n";
+        std::cout << "Error: First line needs to be date | value.\n";
         return ;
     }
     while (std::getline(inf, line))
@@ -117,9 +117,9 @@ void BitcoinExchange::doit(const char *file)
             std::string value = line.substr(len);
             std::string::size_type pos = value.find("-");
             if (pos == std::string::npos)
-                std::cout << "ERROR: bad input => " << line << "\n";
+                std::cout << "Error: bad input => " << line << "\n";
             else  
-                std::cout << "ERROR: not a positive number.\n";
+                std::cout << "Error: not a positive number.\n";
             continue ;
         }
         if (!BitcoinExchange::parseDateAndConvert(line))

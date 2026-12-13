@@ -5,12 +5,12 @@ bool BitcoinExchange::satoshiNakamoto(char *dest, std::string& ori)
 {
     int i = 0;
     int j = 1;
-    int null = 0;
-    if (ori[null] == '0' && ori[null + 1] == 0)
-        return (true);
-    while (ori[null] == '0')
-        null++;
+    std::size_t null = 0;
+    while (null < ori.size() && ori[null] == '0')
+            null++;
     std::string src = ori.substr(null);
+    if (src.empty())
+            return (true);
     std::string::size_type spos = src.find(".");
     if (spos == std::string::npos)
     {
@@ -18,7 +18,7 @@ bool BitcoinExchange::satoshiNakamoto(char *dest, std::string& ori)
             i++;
         if (i > 4)
         {
-            std::cout << "ERROR: too large a number.\n";
+            std::cout << "Error: too large a number.\n";
             return (false);
         }
         while (i - j >= 0)
@@ -34,14 +34,14 @@ bool BitcoinExchange::satoshiNakamoto(char *dest, std::string& ori)
             pos++;
         if (pos > 4)
         {
-            std::cout << "ERROR: too large a number.\n";
+            std::cout << "Error: too large a number.\n";
             return (false);
         }
         while (src[pos + i])
             i++;
         if (i > 9)
         {
-            std::cout << "ERROR: Not a valid Satoshi-Value!\n";
+            std::cout << "Error: Not a valid Satoshi-Value!\n";
             return (false);
         }
         i = 0;
@@ -59,7 +59,7 @@ bool BitcoinExchange::satoshiNakamoto(char *dest, std::string& ori)
     }
     if (!isValidFloat(src.c_str()))
     {
-        std::cout << "ERROR: Not a valid Float!\n";
+        std::cout << "Error: Not a valid Float!\n";
         return (false);
     }
     return (true);
