@@ -1,61 +1,45 @@
 #include "BitcoinExchange.hpp"
-#include <cstdio>
-#include <cstdlib>
+#include <cctype>
 #include <cerrno>
-#include <cmath>
+#include <cfloat>
+#include <cstdlib>
 
-static int sig_digits(const char* s)
+struct FloatScanState
 {
-    int first = -1, last = -1, idx = 0;
-    for (; *s && *s != 'e' && *s != 'E'; ++s)
-    {
-        if (!std::isdigit(static_cast<unsigned char>(*s)))
-            continue;
-        if (*s != '0')
-        {
-            if (first < 0)
-                first = idx;
-            last = idx;
-        }
-        ++idx;
-    }
-    return (first < 0) ? 1 : last - first + 1;
-}
-
-static int shortest_digits(float f)
-{
-    char buf[64];
-    for (int prec = 1; prec <= 9; ++prec)
-    {
-        std::snprintf(buf, sizeof(buf), "%.*g", prec, f);
-        if (std::strtof(buf, NULL) == f)
-            return sig_digits(buf);
-    }
-    return 9;
-}
+    const char* ptr;
+    bool        has_digit;
+    bool        has_dot;
+};
 
 bool BitcoinExchange::isValidFloat(const char* s)
 {
+    FloatScanState  scan;
+    unsigned char   ch;
+    double          parsed;
+
     if (!s || !*s)
-        return false;
-    const char* p = s;
-    if (*p == '+' || *p == '-')
-        ++p;
-    bool digits = false, dot = false;
-    for (; *p; ++p)
+        return (false);
+    scan.ptr = s;
+    if (*scan.ptr == '+' || *scan.ptr == '-')
+        ++scan.ptr;
+    scan.has_digit = false;
+    scan.has_dot = false;
+    while (*scan.ptr)
     {
-        if (std::isdigit(static_cast<unsigned char>(*p)))
-            digits = true;
-        else if (*p == '.' && !dot)
-            dot = true;
+        ch = static_cast<unsigned char>(*scan.ptr);
+        if (std::isdigit(ch))
+            scan.has_digit = true;
+        else if (*scan.ptr == '.' && !scan.has_dot)
+            scan.has_dot = true;
         else
-            return false;
+            return (false);
+        ++scan.ptr;
     }
-    if (!digits)
-        return false;
+    if (!scan.has_digit)
+        return (false);
     errno = 0;
-    float f = std::strtof(s, NULL);
-    if (errno == ERANGE || !std::isfinite(f))
-        return false;
-    return sig_digits(s) <= shortest_digits(f);
+    parsed = std::strtod(s, NULL);
+    if (errno == ERANGE || !(parsed <= FLT_MAX && parsed >= -FLT_MAX))
+        return (false);
+    return (true);
 }

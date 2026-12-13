@@ -6,6 +6,8 @@ bool BitcoinExchange::satoshiNakamoto(char *dest, std::string& ori)
     int i = 0;
     int j = 1;
     int null = 0;
+    if (ori[null] == '0' && ori[null + 1] == 0)
+        return (true);
     while (ori[null] == '0')
         null++;
     std::string src = ori.substr(null);

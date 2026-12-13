@@ -35,7 +35,7 @@ int BitcoinExchange::run(const char *file)
         std::cout << "ERROR: could not open file.\n";
         return (1);
     }
-    inf.open("date.csv");
+    inf.open("data.csv");
     if (!inf)
     {
         std::cout << "ERROR: could not open database.\n";
