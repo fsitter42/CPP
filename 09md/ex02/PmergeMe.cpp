@@ -1,9 +1,17 @@
 #include "PmergeMe.hpp"
 
 PmergeMe::PmergeMe(void) {}
-PmergeMe::PmergeMe(const PmergeMe& other) {}
+PmergeMe::PmergeMe(const PmergeMe& other) 
+{
+    *this = other;
+}
 PmergeMe& PmergeMe::operator=(const PmergeMe& other)
 {
+    if (this != &other)
+    {
+        this->v_ = other.v_;
+        this->d_ = other .d_;
+    }
     return (*this);
 }
 PmergeMe::~PmergeMe(void) {}
@@ -21,4 +29,3 @@ tBlockLayout makeLayout(std::size_t vec_size, std::size_t block_size)
     lay.total_b = (lay.num_blocks + 1) / 2;
     return (lay);
 }
-// TODO this is jsut to compile
