@@ -7,6 +7,7 @@
 
 #include <vector>
 #include <deque>
+#include <iostream> //TODO delte
 
 class PmergeMe
 {
@@ -35,5 +36,33 @@ class PmergeMe
         void print(int size, char **av, double tVec, double tDeq) const;
         void test(void) const;
 };
+
+typedef struct sBlockLayout
+{
+    std::size_t block_size;
+    std::size_t pair_size;
+    std::size_t num_blocks;
+    std::size_t num_pairs;
+    std::size_t pairs_end;
+    std::size_t aligned_end;
+    std::size_t total_b;
+}   tBlockLayout;
+
+typedef struct sJacobsthalState
+{
+    std::size_t prev;
+    std::size_t curr;
+    std::size_t next;
+    std::size_t top;
+}   tJacobsthalState;
+
+typedef struct sSearchBounds
+{
+    std::size_t low;
+    std::size_t high;
+    std::size_t mid;
+}   tSearchBounds;
+
+tBlockLayout makeLayout(std::size_t size, std::size_t block_size);
 
 #endif // !PMERGEME_HPP

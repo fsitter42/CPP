@@ -7,7 +7,9 @@ RM          = rm -f
 
 SRC         =	main.cpp \
 				PmergeMe.cpp \
-				PmergeMeRun.cpp
+				PmergeMeRun.cpp \
+				PmergeMeSortVec.cpp \
+				PmergeMeSortDeq.cpp
 
 OBJ_DIR     = obj
 

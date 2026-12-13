@@ -8,5 +8,17 @@ PmergeMe& PmergeMe::operator=(const PmergeMe& other)
 }
 PmergeMe::~PmergeMe(void) {}
 
+tBlockLayout makeLayout(std::size_t vec_size, std::size_t block_size)
+{
+    tBlockLayout lay;
 
+    lay.block_size = block_size;
+    lay.pair_size = block_size * 2;
+    lay.num_blocks = vec_size / block_size;
+    lay.num_pairs = lay.num_blocks / 2;
+    lay.pairs_end = lay.num_pairs * lay.pair_size;
+    lay.aligned_end = lay.num_blocks * block_size;
+    lay.total_b = (lay.num_blocks + 1) / 2;
+    return (lay);
+}
 // TODO this is jsut to compile

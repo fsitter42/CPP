@@ -24,13 +24,13 @@ void PmergeMe::run(int ac, char **av)
     validateInput(av);
     gettimeofday(&start, NULL);
     this->fillVector(ac - 1, av);
-    // this->sortVector();
+    this->sortVector();
     gettimeofday(&end, NULL);
     tVec = calcTimeUs(start, end);
 
     gettimeofday(&start, NULL);
     this->fillDeque(av);
-    // this->sortDeque();
+    this->sortDeque();
     gettimeofday(&end, NULL);
     tDeq = calcTimeUs(start, end);
 
